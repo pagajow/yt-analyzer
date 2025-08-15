@@ -1,0 +1,36 @@
+{# All comments in English #}
+<div class="yt-card">
+  <a class="yt-thumb-wrap" href="{{ video.thumbnail_url  }}" target="_blank" rel="noopener">
+    {% if video.thumbnail_url %}
+      <img src="{{ video.thumbnail_url }}" alt="{{ video.title }}" class="yt-thumb-img">
+    {% else %}
+      <div class="yt-thumb-placeholder">No thumbnail</div>
+    {% endif %}
+  </a>
+
+  <div class="yt-card-body">
+    <div class="yt-title">
+      <a href="{{ video.url }}" target="_blank" rel="noopener">{{ video.title }}</a>
+    </div>
+
+    <div class="yt-meta">
+      <span>{{ video.channel.title|default:video.channel.channel_id }}</span>
+      <span>• {{ video.published_at|date:"Y-m-d" }}</span>
+    </div>
+
+    <div class="yt-kpis">
+      <span class="yt-badge">Views: {{ video.view_count|default:"-" }}</span>
+      <span class="yt-badge">View/Sub: {% if video.views_per_subscriber is not None %}{{ video.views_per_subscriber|floatformat:3 }}{% else %}-{% endif %}</span>
+      <span class="yt-badge">Like/View: {% if video.like_ratio is not None %}{{ video.like_ratio|floatformat:3 }}{% else %}-{% endif %}</span>
+      <span class="yt-badge">
+        Duration:
+        {% if video.duration_seconds %}
+          {# integer minutes using widthratio (no custom tag needed) #}
+          {% widthratio video.duration_seconds 60 1 %}m
+        {% else %}-{% endif %}
+      </span>
+    </div>
+  </div>
+
+
+</div>

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'analizer/css/collection_form.css' %}">
+{% endblock %}
+
+{% block title %}{% if object %}Edit{% else %}Create{% endif %} Collection{% endblock %}
+
+{% block content %}
+
+  <p><a href="{% url 'analizer:collections_list' %}" class="back-link">Back to list</a></p>
+
+  <form method="post" class="collection-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">{% if object %}Update{% else %}Create{% endif %}</button>
+  </form>
+
+{% endblock %}

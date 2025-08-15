@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'analizer/css/collection_videos.css' %}">
+{% endblock %}
+
+{% block title %}Videos | {{ collection.name }}{% endblock %}
+
+{% block content %}
+  
+  <p><a href="{% url 'analizer:collections_list' %}" class="back-link">Back to list</a></p>
+
+  <!-- All code/comments in English -->
+  <form method="get" class="yt-filters">
+    <div class="field">
+      <label for="startdate">Start date</label>
+      <input type="date" id="startdate" name="startdate" value="{{ filters.startdate }}">
+    </div>
+
+    <div class="field">
+      <label for="stopdate">Stop date</label>
+      <input type="date" id="stopdate" name="stopdate" value="{{ filters.stopdate }}">
+    </div>
+
+    <div class="field">
+      <label for="min_duration">Min duration (min)</label>
+      <input type="number" id="min_duration" name="min_duration" min="0" value="{{ filters.min_duration }}">
+    </div>
+
+    <div class="field">
+      <label for="max_duration">Max duration (min)</label>
+      <input type="number" id="max_duration" name="max_duration" min="0" value="{{ filters.max_duration }}">
+    </div>
+
+    <div class="field">
+      <label for="order">Order by</label>
+      <select id="order" name="order">
+        <option value="-published_at" {% if filters.order == "-published_at" %}selected{% endif %}>Published (newest)</option>
+        <option value="published_at"  {% if filters.order == "published_at" %}selected{% endif %}>Published (oldest)</option>
+        <option value="-view_count"   {% if filters.order == "-view_count" %}selected{% endif %}>Views (desc)</option>
+        <option value="-views_per_subscriber" {% if filters.order == "-views_per_subscriber" %}selected{% endif %}>Views/Sub (desc)</option>
+        <option value="-like_ratio"   {% if filters.order == "-like_ratio" %}selected{% endif %}>Like ratio (desc)</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">Apply</button>
+      <a href="{% url 'analizer:collection_videos' collection.pk %}" class="btn btn-secondary">Reset</a>
+    </div>
+  </form>
+
+
+  <div class="yt-grid">
+    {% for v in videos %}
+      {% include "analizer/partials/video_card.html" with video=v %}
+    {% empty %}
+      <p>No videos match filters.</p>
+    {% endfor %}
+  </div>
+
+  {% if is_paginated %}
+    <div class="pagination">
+      {% if page_obj.has_previous %}
+        <a href="?{{ querystring }}&page=1" class="btn btn-secondary">&laquo; First</a>
+        <a href="?{{ querystring }}&page={{ page_obj.previous_page_number }}" class="btn btn-secondary">Previous</a>
+      {% endif %}
+
+      {% for num in page_obj.paginator.page_range %}
+        {% if num == page_obj.number %}
+          <span class="btn btn-primary active">{{ num }}</span>
+        {% elif num >= page_obj.number|add:'-2' and num <= page_obj.number|add:'2' %}
+          <a href="?{{ querystring }}&page={{ num }}" class="btn btn-secondary">{{ num }}</a>
+        {% endif %}
+      {% endfor %}
+
+      {% if page_obj.has_next %}
+        <a href="?{{ querystring }}&page={{ page_obj.next_page_number }}" class="btn btn-secondary">Next</a>
+        <a href="?{{ querystring }}&page={{ page_obj.paginator.num_pages }}" class="btn btn-secondary">Last &raquo;</a>
+      {% endif %}
+    </div>
+  {% endif %}
+
+
+{% endblock %}

@@ -1,0 +1,122 @@
+
+:root{
+  --card-bg: #f9fafb;         /* subtle contrast vs page */
+  --card-border: #e9ecef;
+  --card-shadow: 0 1px 2px rgba(0,0,0,.05);
+  --card-shadow-hover: 0 8px 18px rgba(0,0,0,.10);
+  --muted: #6b7280;
+  --chip-bg: #f3f4f6;
+  --grid-width:400px;
+}
+
+
+
+/* Grid: fixed 300px tiles, centered rows */
+.yt-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--grid-width), var(--grid-width)));
+  gap:12px;
+  justify-content:center;
+}
+
+/* Card */
+.yt-card{
+  width:var(--grid-width);
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:12px;
+  box-shadow:var(--card-shadow);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  transition:transform .08s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.yt-card:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--card-shadow-hover);
+  border-color:#dfe3e8;
+}
+
+/* Thumbnail */
+.yt-thumb-wrap{ display:block; background:#000; } /* slight frame while loading */
+.yt-thumb-img{
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:cover;
+}
+
+/* Body */
+.yt-card-body{ padding:12px; display:flex; flex-direction:column; gap:6px; }
+
+/* Title (2-line clamp) */
+.yt-title{ font-size:.95rem; font-weight:600; line-height:1.3; }
+.yt-title a{
+  color:inherit; text-decoration:none;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.yt-title a:hover{ text-decoration:underline; }
+
+/* Meta + KPIs */
+.yt-meta{ font-size:.85rem; color:var(--muted); display:flex; gap:8px; flex-wrap:wrap; }
+.yt-kpis{ display:flex; gap:6px; flex-wrap:wrap; margin-top:2px; }
+.yt-badge{
+  display:inline-block; padding:2px 6px; border-radius:6px;
+  background:var(--chip-bg); font-size:.85rem;
+}
+
+/* Small phones: avoid horizontal scroll */
+@media (max-width:340px){
+  .yt-grid{ grid-template-columns:1fr; }
+  .yt-card{ width:100%; }
+}
+
+
+/* Filter bar as a card */
+.yt-filters{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px 12px;
+  align-items: end;
+
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 12px 0;
+}
+
+.yt-filters .field{ display:flex; flex-direction:column; gap:4px; }
+.yt-filters label{ font-size:.85rem; color: var(--muted); }
+.yt-filters input,
+.yt-filters select{
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background:#fff;
+  box-sizing: border-box;
+}
+.yt-filters, .yt-filters input, .yt-filters select {
+  color-scheme: light;
+}
+
+.yt-filters .actions{
+  display:flex; gap:8px;
+  align-self: end;            /* align buttons to the bottom row */
+  justify-self: start;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 20px 0;
+}
+
+.pagination .btn.active {
+  pointer-events: none;
+  background-color: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+

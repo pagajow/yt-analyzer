@@ -1,0 +1,45 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}YT Analyzer{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <h1>YouTube Analyzer</h1>
+        <nav class="main-nav">
+            <!-- Primary nav links -->
+            <a href="{% url 'analizer:collections_list' %}" class="nav-link">Home</a>
+            <a href="{% url 'analizer:collection_create' %}" class="nav-link">+ Add Collection</a>
+        </nav>
+
+        {% block header %}{% endblock %}
+    </header>
+    
+
+    <main >
+        <div class="page-container">
+            {# render Django messages #}
+            {% if messages %}
+                <ul class="messages">
+                    {% for m in messages %}
+                    <li class="msg {{ m.tags }}">{{ m }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            
+            {% block content %}{% endblock %}
+        </div>
+        
+    </main>
+
+    <footer>
+        <p>&copy; {{ year|default:2025 }} YT Analyzer</p>
+    </footer>
+</body>
+</html>

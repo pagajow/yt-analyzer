@@ -1,0 +1,42 @@
+/* Delete confirmation container */
+.delete-confirm {
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* Header */
+.delete-confirm h1,
+.delete-confirm h2 {
+    color: #dc2626; /* red accent */
+    margin-bottom: 1rem;
+}
+
+/* Content */
+.delete-confirm p {
+    color: #374151;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Buttons */
+.delete-confirm .btn {
+    margin: 0 5px;
+}
+
+/* Red delete button */
+.btn-danger {
+    background-color: #dc2626; /* Tailwind red-600 */
+    color: #fff;
+    border: none;
+}
+
+.btn-danger:hover {
+    background-color: #b91c1c; /* Tailwind red-800 */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}

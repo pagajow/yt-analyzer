@@ -1,0 +1,111 @@
+# ============================================
+# OS / System files
+# ============================================
+.DS_Store
+Thumbs.db
+
+# ============================================
+# Django
+# ============================================
+*.log
+*.pot
+*.pyc
+__pycache__/
+db.sqlite3
+*.sqlite3
+media/
+staticfiles/
+
+# Database dumps / backups
+backups/*.sql
+backups/*.sql.gz
+!backups/.gitkeep
+
+# ============================================
+# Python
+# ============================================
+*.py[cod]
+*$py.class
+*.so
+.Python
+.env
+.env.prod
+.env.dev
+.venv/
+venv/
+ENV/
+env/
+venv.bak/
+venv.bak*/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ============================================
+# IDE / Editors
+# ============================================
+.vscode/
+.history/
+*.code-workspace
+.idea/
+
+# ============================================
+# Unit test / coverage
+# ============================================
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+*.hypothesis/
+.pytest_cache/
+
+# ============================================
+# Jupyter Notebook
+# ============================================
+.ipynb_checkpoints
+
+# ============================================
+# MyPy
+# ============================================
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ============================================
+# Pyre type checker
+# ============================================
+.pyre/
+
+# ============================================
+# Pytype
+# ============================================
+.pytype/
+
+# ============================================
+# Profiling data
+# ============================================
+.prof
+
+# ============================================
+# Docker
+# ============================================
+docker-compose.override.yml
+*.pid
+*.tar
+*.bak
+*.swp
+*.swo
+
+
+# ============================================
+# Frontend (Node.js / React / Vue)
+# ============================================
+node_modules/
+dist/
+build/
+*.log

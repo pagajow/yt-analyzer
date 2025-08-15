@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'analizer/css/delete_confirm.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="delete-confirm">
+    <h2>Remove Channel</h2>
+    <p>Are you sure you want to remove channel <strong>{{ channel.title }}</strong> from collection <strong>{{ view.collection.name }}</strong>?</p>
+    <p>If this channel is not in any other collection, it will be deleted along with its videos.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, remove</button>
+        <a href="{% url 'analizer:collection_detail' view.collection.pk %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

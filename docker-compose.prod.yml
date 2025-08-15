@@ -1,0 +1,58 @@
+version: "3.9"
+name: ytanalizer_prod
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    container_name: ytanalizer_web_prod
+    image: ytanalizer-web:prod
+    env_file: .env.prod
+    command: >
+      sh -c "
+      python manage.py migrate --noinput &&
+      python manage.py collectstatic --noinput &&
+      gunicorn project.wsgi:application --bind 0.0.0.0:8000 --workers 4
+      "
+    volumes:
+      - static_data:/app/staticfiles
+      - media_data:/app/media
+      - db_data:/app/db
+    depends_on:
+      - redis
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: ytanalizer_nginx
+    volumes:
+      - static_data:/app/staticfiles
+      - media_data:/app/media
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf
+    ports:
+      - "80:80"
+    depends_on:
+      - web
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: ytanalizer_redis_prod
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    container_name: ytanalizer_worker_prod
+    image: ytanalizer-worker:prod
+    command: ["python", "manage.py", "rqworker", "default"]
+    env_file: .env.prod
+    depends_on:
+      - redis
+    volumes:
+      - media_data:/app/media
+      - db_data:/app/db
+
+volumes:
+  static_data:
+  media_data:
+  db_data:

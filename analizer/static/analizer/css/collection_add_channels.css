@@ -1,0 +1,130 @@
+/* ---------- Form containers ---------- */
+.collection-add-form,
+.collection-form {
+  background: #f9fafb; /* light contrast background */
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1.25rem;
+  width: 100%;
+  max-width: 700px; /* max form width */
+  margin: 20px auto; /* center on page */
+  box-sizing: border-box;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* ---------- Form groups ---------- */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+/* Labels */
+.form-label,
+.collection-form label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  color: #111827;
+}
+
+/* ---------- Inputs, selects, textareas ---------- */
+.form-input,
+.form-textarea,
+.collection-add-form input[type="text"],
+.collection-add-form input[type="url"],
+.collection-add-form select,
+.collection-add-form textarea,
+.collection-form input[type="text"],
+.collection-form textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  background: #fff;
+  margin-bottom: 1rem;
+}
+
+/* Textarea default height */
+.form-textarea,
+.collection-add-form textarea {
+  min-height: 200px;
+  resize: vertical;
+}
+
+/* For channel list textarea in add-form */
+.collection-add-form textarea {
+  min-height: 400px;
+}
+
+/* ---------- Checkbox styles ---------- */
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 1rem;
+}
+
+.form-check-label {
+  font-size: 0.95rem;
+  color: #374151;
+}
+
+.form-checkbox {
+  margin-right: 6px;
+}
+
+/* ---------- Help text & errors ---------- */
+.form-help {
+  display: block;
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+.form-error {
+  color: #dc2626; /* red for errors */
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+/* ---------- Focus effect ---------- */
+.form-input:focus,
+.form-textarea:focus,
+.collection-add-form input:focus,
+.collection-add-form select:focus,
+.collection-add-form textarea:focus {
+  outline: none;
+  border-color: var(--accent-color, #2563eb);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+/* ---------- Submit button ---------- */
+.collection-add-form button,
+.collection-form button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background-color: #2563eb;
+  color: white;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.collection-add-form button:hover,
+.collection-form button:hover {
+  background-color: #1e40af;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Collection info box ---------- */
+.collection-info {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 16px 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}

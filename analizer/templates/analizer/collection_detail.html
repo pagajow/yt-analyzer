@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'analizer/css/collection_detail.css' %}">
+{% endblock %}
+
+{% block title %}Collection {{ collection.name }}{% endblock %}
+
+{% block content %}
+
+  <p><a href="{% url 'analizer:collections_list' %}" class="back-link">Back to list</a></p>
+
+  <div class="collection-info">
+    <h2>Collection: {{ collection.name }}</h2>
+    <p>{{ collection.description }}</p>
+    <p><strong>Videos total:</strong> {{ videos_count }}</p>
+  </div>
+
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Channel name</th>
+          <th>Channel ID</th>
+          <th>Subscribers</th>
+          <th>Last Synced</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ch in channels %}
+          <tr>
+            <td>{{ ch.title|default:ch.channel_id }}</td>
+            <td>{{ ch.channel_id }}</td>
+            <td>{{ ch.subscriber_count|default:"-" }}</td>
+            <td>{{ ch.last_synced_at|default:"-" }}</td>
+            <td>
+                <form method="post" action="{% url 'analizer:collection_sync_single' collection.pk ch.pk %}" style="display:inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-secondary mr-2">Sync</button>
+                </form>
+                <a href="{% url 'analizer:collection_remove_channel' collection.pk ch.pk %}"  class="btn btn-danger">Remove</a>
+            </td>
+        </tr>
+        {% empty %}
+          <tr><td colspan="5">No channels yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+
+
+  <form method="post" action="{% url 'analizer:collection_sync_all' collection.pk %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-primary">Sync All Channels</button>
+  </form>
+
+
+
+
+
+{% endblock %}

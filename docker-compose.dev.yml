@@ -1,0 +1,38 @@
+version: '3.9'
+name: ytanalizer_dev
+
+services:
+  web:
+    build: 
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: ytanalizer_web_dev
+    image: ytanalizer-web:dev
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    env_file:
+      - .env.dev
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7
+    container_name: ytanalizer_redis_dev
+    ports:
+      - "6379:6379"
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: ytanalizer_worker_dev
+    image: ytanalizer-worker:dev
+    command: ["python", "manage.py", "rqworker", "default"]
+    volumes:
+      - .:/app
+    env_file:
+      - .env.dev
+    depends_on:
+      - redis

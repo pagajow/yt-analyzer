@@ -1,0 +1,74 @@
+/* ----- Collection info card ----- */
+.collection-info {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 16px 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.collection-info h2 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 1.4rem;
+  color: #111827;
+}
+
+.collection-info p {
+  margin: 4px 0;
+  color: #374151;
+}
+
+.collection-info strong {
+  color: #111827;
+}
+
+/* ----- Table base style ----- */
+.table-wrapper {
+  padding: 24px;
+  background: #fff; /* opcjonalnie */
+  border-radius: 12px; /* opcjonalnie */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 0.95rem;
+  padding: 24px;
+}
+
+th {
+  text-align: left;
+  background-color: #f3f4f6;
+  color: #374151;
+  padding: 8px 10px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+tbody tr:nth-child(odd) {
+  background-color: #fafafa;
+}
+
+tbody tr:hover {
+  background-color: #f1f5f9;
+}
+
+/* Buttons in table */
+table button {
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #f9fafb;
+  cursor: pointer;
+}
+table button:hover {
+  background-color: #e5e7eb;
+}
